@@ -76,7 +76,8 @@ export const Footer = () => {
               { href: "#careers", label: "Careers" },
               { href: "#privacy", label: "Privacy Policy" },
               { href: "#terms", label: "Terms of Service" },
-              { href: "#contact", label: "Contact" }
+              { href: "mailto:contact@farbeyond.dev", label: "Contact" },
+              { href: "mailto:support@farbeyond.dev", label: "Support" }
             ]} 
           />
         </div>

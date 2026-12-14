@@ -396,7 +396,7 @@ export default function Home() {
                     </button>
                   </Link>
 
-                  <Link href="mailto:admin@farbeyond.dev">
+                  <Link href="mailto:contact@farbeyond.dev">
                     <button className="px-8 py-4 border border-gray-700 hover:border-gray-600 rounded-lg text-gray-300 transition-colors flex items-center gap-2">
                       Contact Sales <Users className="w-5 h-5" />
                     </button>
