@@ -4,8 +4,8 @@ export const SITE_URL = "https://horizon.farbeyond.dev";
 
 const shareImage = {
   url: "/horizon-share.png",
-  width: 2000,
-  height: 1500,
+  width: 1200,
+  height: 630,
   alt: "Horizon game server logo",
 };
 

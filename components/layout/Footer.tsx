@@ -39,7 +39,7 @@ export const Footer = () => {
               <img src="/horizon-logo.png" alt="Horizon game server logo" className='w-60'></img>
             </div>
             <p className="text-sm text-neutral-400 pr-4">
-              The game server of the future! Scale your servers as far as you want easily!
+              Open-source multiplayer game server, written in Rust.
             </p>
             <SocialLinks />
           </div>

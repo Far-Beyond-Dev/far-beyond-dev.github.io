@@ -13,7 +13,7 @@ export default function FlipWordsDemo() {
 
   return (
     <div className="pb-10 min-w-full flex justify-center items-center px-4">
-      <h1 className="text-4xl min-w-full md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r p-5 from-blue-400 to-purple-400">
+      <h1 aria-label="Run Your Game-Server on Horizon" className="text-4xl min-w-full md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r p-5 from-blue-400 to-purple-400">
         Run Your&nbsp;
         <FlipWords words={words} />
         on Horizon

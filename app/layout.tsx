@@ -18,7 +18,6 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Horizon",
 };
 
 export default function RootLayout({
