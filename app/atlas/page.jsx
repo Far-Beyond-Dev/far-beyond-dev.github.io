@@ -71,13 +71,13 @@ export default function Atlas() {
             )}
           </div>
           <div className="relative z-10 min-w-full text-center px-4">
-            <div className="flex justify-center mb-8">
+            <h1 className="flex justify-center mb-8">
               <img 
                 src="https://raw.githubusercontent.com/Far-Beyond-Dev/Horizon-Atlas/main/branding/logo-no-background.png" 
-                alt="Horizon Atlas Logo" 
+                alt="Horizon Atlas" 
                 className="max-h-52 w-auto opacity-90"
               />
-            </div>
+            </h1>
             
             <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
               A connection orchestrator for Horizon Game Server instances. Manage server lifecycles, monitor performance, and route players seamlessly across your game world.

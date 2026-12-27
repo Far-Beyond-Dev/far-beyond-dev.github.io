@@ -36,10 +36,10 @@ export const Footer = () => {
           {/* Brand Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <img src="https://github.com/Far-Beyond-Dev/Horizon-Community-Edition/blob/main/branding/horizon-server-high-resolution-logo-white-transparent.png?raw=true" className='w-60'></img>
+              <img src="/horizon-logo.png" alt="Horizon game server logo" className='w-60'></img>
             </div>
             <p className="text-sm text-neutral-400 pr-4">
-              The game server of the future! Scale your servers as far as you want easily!
+              Open-source multiplayer game server, written in Rust.
             </p>
             <SocialLinks />
           </div>
@@ -62,20 +62,16 @@ export const Footer = () => {
             links={[
               { href: "https://discord.gg/NM4awJWGWu", label: "Discord Server" },
               { href: "https://github.com/orgs/Far-Beyond-Dev/discussions", label: "GitHub Discussions" },
-              { href: "https://github.com/Far-Beyond-Dev/Horizon-Community-Edition/compare", label: "Contribute" },
+              { href: "https://github.com/Far-Beyond-Dev/Horizon/compare", label: "Contribute" },
               { href: "https://github.com/orgs/Far-Beyond-Dev/projects/8", label: "Roadmap" },
-              { href: "https://github.com/Far-Beyond-Dev/Horizon-Community-Edition/releases", label: "Release Notes" }
+              { href: "https://github.com/Far-Beyond-Dev/Horizon/releases", label: "Release Notes" }
             ]} 
           />
       
           {/* Company Section */}
           <FooterSection 
-            title="Company (Links coming soon!)" 
+            title="Company" 
             links={[
-              { href: "#about", label: "About" },
-              { href: "#careers", label: "Careers" },
-              { href: "#privacy", label: "Privacy Policy" },
-              { href: "#terms", label: "Terms of Service" },
               { href: "mailto:contact@farbeyond.dev", label: "Contact" },
               { href: "mailto:support@farbeyond.dev", label: "Support" }
             ]} 
@@ -86,15 +82,15 @@ export const Footer = () => {
         <div className="pt-8 mt-8 border-t border-neutral-800">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="text-neutral-400 text-sm">
-              © 2024 Pulsar Engine. All rights reserved.
+              © 2026 Far Beyond LLC. All rights reserved.
             </div>
             <FooterLove></FooterLove>
             <div className="flex gap-6 text-sm">
               <FooterLink href="https://www.githubstatus.com/">Status</FooterLink>
               <span className="text-neutral-700">•</span>
-              <FooterLink href="https://github.com/Far-Beyond-Dev/Horizon-Community-Edition/issues">Support</FooterLink>
+              <FooterLink href="https://github.com/Far-Beyond-Dev/Horizon/issues">Support</FooterLink>
               <span className="text-neutral-700">•</span>
-              <FooterLink href="https://github.com/Far-Beyond-Dev/Horizon-Community-Edition/security">Security</FooterLink>
+              <FooterLink href="https://github.com/Far-Beyond-Dev/Horizon/security">Security</FooterLink>
             </div>
           </div>
         </div>

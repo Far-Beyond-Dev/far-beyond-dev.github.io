@@ -25,7 +25,7 @@ export const Header = () => {
           {/* Logo and Brand */}
           <Link href={baseUrl}>
             <div className="flex items-center gap-2">
-              <img src="https://github.com/Far-Beyond-Dev/Horizon-Community-Edition/blob/main/branding/horizon-server-high-resolution-logo-white-transparent.png?raw=true" className='w-52'></img>
+              <img src="/horizon-logo.png" alt="Horizon game server logo" className='w-52'></img>
             </div>
           </Link>
 
@@ -54,7 +54,7 @@ export const Header = () => {
           {/* Call to Action Buttons */}
           <div className="flex items-center gap-4">
             <Link 
-              href="https://github.com/Far-Beyond-Dev/Horizon-Community-Edition" 
+              href="https://github.com/Far-Beyond-Dev/Horizon" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="text-neutral-300 hover:text-neutral-100 transition-colors"
