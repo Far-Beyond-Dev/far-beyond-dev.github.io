@@ -1,9 +1,8 @@
-'use client';
-
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header, Footer } from "@/components/layout";
 import "./globals.css";
-import { useEffect, useState } from "react";
+import { SITE_URL } from "@/lib/seo";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -17,70 +16,9 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-// Snow effect component
-const Snowflake = ({ style }: { style: React.CSSProperties }) => (
-  <div
-    className="fixed pointer-events-none text-slate-200 opacity-60"
-    style={style}
-  >
-    •
-  </div>
-);
-
-const Snow = () => {
-  const [snowflakes, setSnowflakes] = useState<Array<{ id: number; style: React.CSSProperties }>>([]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    
-    // Generate initial snowflakes
-    const initialSnowflakes = Array.from({ length: 50 }, (_, i) => createSnowflake(i));
-    setSnowflakes(initialSnowflakes);
-
-    // Add new snowflakes periodically
-    const interval = setInterval(() => {
-      setSnowflakes(prev => {
-        const filtered = prev.filter(flake => 
-          parseFloat(String(flake.style.top)) < window.innerHeight
-        );
-        return [...filtered, createSnowflake(Date.now())];
-      });
-    }, 300);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  function createSnowflake(id: number) {
-    const initialX = Math.random() * 100;
-    const size = Math.random() * 0.5 + 0.5;
-    
-    return {
-      id,
-      style: {
-        left: `${initialX}vw`,
-        top: '-5px',
-        transform: 'translate(-50%, -50%)',
-        fontSize: `${size}rem`,
-        animation: `fall ${Math.random() * 3 + 2}s linear forwards`,
-        transition: 'top 2s linear'
-      }
-    };
-  }
-
-  return (
-    <>
-      <style jsx global>{`
-        @keyframes fall {
-          to {
-            top: 105vh;
-          }
-        }
-      `}</style>
-      {snowflakes.map(flake => (
-        <Snowflake key={flake.id} style={flake.style} />
-      ))}
-    </>
-  );
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Horizon",
 };
 
 export default function RootLayout({

@@ -7,7 +7,6 @@ import ConstructionOverlay from "./construction";
 import Flipwords from "@/components/example/flip-words-demo";
 import { Card } from "@/components/ui/card";
 import { ArrowRight, Code, Globe, Shield, Users, Database, Star, BookOpen, FileText, Calendar, Clock } from "lucide-react";
-import { newsData } from '@/lib/news-data';
 
 export default function Home() {
   const sparklesRef = useRef(null);
@@ -76,26 +75,6 @@ export default function Home() {
       day: 'numeric'
     });
   };
-
-  // Latest News Component
-  const NewsCard = ({ slug, date, title, description, tag }) => (
-    <Card className="p-6 hover:shadow-lg transition-shadow">
-      <div className="flex items-center gap-2 text-sm text-gray-400 mb-2">
-        <Calendar className="w-4 h-4" />
-        <time>{date}</time>
-        <span className="px-2 py-1 rounded-full text-xs bg-blue-500/10 text-blue-500">
-          {tag}
-        </span>
-      </div>
-      <h3 className="text-lg font-semibold mb-2">{title}</h3>
-      <p className="text-gray-400 text-sm">{description}</p>
-      <Link href={"/news/"+slug}>
-        <button className="mt-4 flex items-center gap-2 text-blue-500 hover:text-blue-400 transition-colors">
-          Read more  <ArrowRight className="w-4 h-4" />
-        </button>
-      </Link>
-    </Card>
-  );
 
   // Blog Preview Component
   const BlogCard = ({ slug, title, date, excerpt, readingTime, categories, tags }) => (
@@ -191,12 +170,12 @@ export default function Home() {
   const features = [
     {
       title: "Real-time Communication",
-      description: "Built on Socket.io for lightning-fast, bidirectional communication",
+      description: "Built on WebSockets for fast, two-way communication",
       icon: <Globe className="w-6 h-6 text-blue-500" />
     },
     {
       title: "Scalable Architecture",
-      description: "Handle infinite concurrent connections with multiple servers in a mesh",
+      description: "Spatial partitioning sends each player the updates that are near them",
       icon: <Database className="w-6 h-6 text-green-500" />
     },
     {
@@ -210,8 +189,6 @@ export default function Home() {
       icon: <Code className="w-6 h-6 text-yellow-500" />
     }
   ];
-
-  const latestNews = newsData;
 
   const testimonials = [
     {
@@ -256,7 +233,7 @@ export default function Home() {
           <div className="relative z-10 min-w-full text-center px-4">
             <Flipwords />   
             <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
-              Horizon is a cutting-edge game server software designed to facilitate seamless interaction between your game clients through socket.io.
+              Horizon is an open-source multiplayer game server written in Rust, under the Apache 2.0 license. Game rules live in plugins, and it runs on Linux, macOS and Windows.
             </p>
             <div className="flex gap-4 justify-center">
               <Link href="/docs/about">
@@ -282,26 +259,9 @@ export default function Home() {
                 Built for Performance and Scale
               </h4>
               <p className="text-sm lg:text-base max-w-2xl my-4 mx-auto text-neutral-500 text-center font-normal dark:text-neutral-300">
-                Horizon provides a scalable and customizable solution for hosting multiplayer games and managing real-time communication between players and a limitless number of game servers or Hosts.
+                Horizon provides a scalable and customizable solution for hosting multiplayer games and managing real-time communication between players and game servers.
               </p>
               
-              <div className="max-w-7xl mx-auto mt-20 px-4">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="text-center">
-                    <div className="text-4xl font-bold text-blue-500 mb-2">62KB</div>
-                    <div className="text-gray-400">RAM per Player</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-4xl font-bold text-green-500 mb-2">500μs</div>
-                    <div className="text-gray-400">Avg startup Time</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-4xl font-bold text-purple-500 mb-2">2.7MB</div>
-                    <div className="text-gray-400">Binary Size</div>
-                  </div>
-                </div>
-              </div>
-
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mt-16">
                 {features.map((feature, index) => (
                   <Card key={index} className="p-6">
@@ -312,23 +272,6 @@ export default function Home() {
                     <p className="text-gray-400">{feature.description}</p>
                   </Card>
                 ))}
-              </div>
-            </section>
-
-            {/* Latest News Section */}
-            <section className="py-20 px-4">
-              <div className="max-w-7xl mx-auto">
-                <div className="flex items-center justify-between mb-12">
-                  <h2 className="text-3xl font-bold">Latest News</h2>
-                  <Link href="/news" className="text-blue-500 hover:text-blue-400 flex items-center gap-2">
-                    View all news <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {latestNews.map((news, index) => (
-                    <NewsCard key={index} {...news} />
-                  ))}
-                </div>
               </div>
             </section>
 
@@ -387,7 +330,7 @@ export default function Home() {
                   Ready to Get Started?
                 </h2>
                 <p className="text-gray-400 mb-8">
-                  Join thousands of developers building the next generation of multiplayer games with Horizon.
+                  Build your next multiplayer game with Horizon.
                 </p>
                 <div className="flex gap-4 justify-center">
                   <Link href="/docs/about">
